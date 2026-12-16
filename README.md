@@ -3,6 +3,8 @@
 **Macro scouting & Fearless Draft management for League of Legends coaching staffs.**
 Built for the Cloud9 × JetBrains "Sky's The Limit" Hackathon 2026 — Category 2 (LoL): Macro Scouting & Draft Management System.
 
+**Live demo: https://fearlessboard.pages.dev** — click "Load demo series" to jump into game 3 of a Bo5 with 20 champions already burned.
+
 ## The problem
 
 Since 2025, professional League of Legends series are played under **Fearless Draft**: every champion picked in an earlier game is locked out for **both teams** for the rest of the series. By game 5 of a Bo5, 40 champions are burned and coaching staffs are tracking the pool in spreadsheets and sticky notes — while the draft clock is running. One missed lockout or one forgotten comfort pick can decide a series.
