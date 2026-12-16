@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptLibraryMappings">
+    <includedPredefinedLibraryFiles>
+      <includedPredefinedLibraryFile name="ECMAScript 6" />
+      <includedPredefinedLibraryFile name="HTML" />
+      <includedPredefinedLibraryFile name="Node.js Core" />
+    </includedPredefinedLibraryFiles>
+  </component>
+</project>

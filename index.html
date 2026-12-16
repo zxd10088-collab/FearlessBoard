@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FearlessBoard — LoL Fearless Draft &amp; Macro Scouting</title>
+<meta name="description" content="Draft management for Fearless Draft series: burned-pool tracking, pick/ban board, composition analysis and scouting notes for League of Legends coaching staffs.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">FB</div>
+    <div>
+      <h1>FearlessBoard</h1>
+      <p>Macro scouting &amp; Fearless Draft management</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-demo" class="btn btn-ghost" type="button">Load demo series</button>
+    <button id="btn-export" class="btn btn-ghost" type="button">Export prep sheet</button>
+    <button id="btn-reset" class="btn btn-danger-ghost" type="button">Reset</button>
+  </div>
+</header>
+
+<section class="series-bar card">
+  <div class="team-name blue">
+    <label for="team-blue">Blue side</label>
+    <input id="team-blue" type="text" maxlength="24" autocomplete="off">
+  </div>
+  <div class="series-center">
+    <div class="series-score" id="series-score">0 — 0</div>
+    <div class="series-controls">
+      <label>Format
+        <select id="format">
+          <option value="1">Bo1</option>
+          <option value="3">Bo3</option>
+          <option value="5" selected>Bo5</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input id="fearless" type="checkbox" checked>
+        <span>Fearless Draft</span>
+      </label>
+    </div>
+    <nav class="game-tabs" id="game-tabs" aria-label="Games"></nav>
+  </div>
+  <div class="team-name red">
+    <label for="team-red">Red side</label>
+    <input id="team-red" type="text" maxlength="24" autocomplete="off">
+  </div>
+</section>
+
+<div class="clock-banner" id="clock-banner" role="status"></div>
+
+<main class="layout">
+  <section class="board card" aria-label="Draft board">
+    <div class="side blue" id="side-blue"></div>
+    <div class="board-mid">
+      <div class="burned-box">
+        <h2>Burned pool <span class="hint">(picked in earlier games — locked for both teams)</span></h2>
+        <div id="burned-list" class="chip-row"></div>
+      </div>
+      <div class="winner-box">
+        <h2>Game result</h2>
+        <div class="winner-btns">
+          <button id="win-blue" class="btn btn-blue" type="button">Blue wins</button>
+          <button id="win-none" class="btn btn-ghost" type="button">Clear</button>
+          <button id="win-red" class="btn btn-red" type="button">Red wins</button>
+        </div>
+        <button id="btn-next-game" class="btn btn-primary" type="button">Start next game →</button>
+        <p class="hint" id="next-game-hint"></p>
+      </div>
+      <div class="notes-box">
+        <h2>Game notes</h2>
+        <textarea id="game-notes" rows="4" placeholder="Draft plan, lane assignments, objective timers…"></textarea>
+      </div>
+    </div>
+    <div class="side red" id="side-red"></div>
+  </section>
+
+  <section class="pool card" aria-label="Champion pool">
+    <div class="pool-head">
+      <h2>Champion pool</h2>
+      <div class="pool-filters">
+        <input id="pool-search" type="search" placeholder="Search champion…" autocomplete="off">
+        <div class="role-filters" id="role-filters"></div>
+      </div>
+    </div>
+    <div class="suggestions" id="suggestions"></div>
+    <div class="pool-grid" id="pool-grid"></div>
+    <p class="hint">Click a champion to place it in the slot on the clock. Click a filled slot to clear it. Burned champions stay locked for the whole series.</p>
+  </section>
+
+  <section class="analysis card" aria-label="Composition analysis">
+    <h2>Composition analysis</h2>
+    <div class="analysis-grid">
+      <div id="analysis-blue"></div>
+      <div id="analysis-red"></div>
+    </div>
+  </section>
+
+  <section class="scouting card" aria-label="Scouting notes">
+    <h2>Scouting notes</h2>
+    <div class="scouting-grid">
+      <div>
+        <label for="scout-blue" id="scout-blue-label">Blue tendencies</label>
+        <textarea id="scout-blue" rows="6" placeholder="e.g. Jungler paths bot on first clear; support roams after level 3; they ban engage supports into our ADC…"></textarea>
+      </div>
+      <div>
+        <label for="scout-red" id="scout-red-label">Red tendencies</label>
+        <textarea id="scout-red" rows="6" placeholder="e.g. Mid prio pick on B1; weak early skirmish; over-invests in first dragon…"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>FearlessBoard is an unofficial fan-made coaching tool. Not affiliated with Riot Games or Cloud9. Champion names are used as factual labels only; all scouting tags are original ratings. Built for the Cloud9 × JetBrains hackathon, Category 2.</p>
+</footer>
+
+<dialog id="export-dialog">
+  <h2>Prep sheet (Markdown)</h2>
+  <textarea id="export-text" rows="24" readonly></textarea>
+  <div class="dialog-actions">
+    <button id="btn-copy" class="btn btn-primary" type="button">Copy</button>
+    <button id="btn-close-export" class="btn btn-ghost" type="button">Close</button>
+  </div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
